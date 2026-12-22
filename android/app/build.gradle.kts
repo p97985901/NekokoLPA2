@@ -59,14 +59,14 @@ android {
         create("community") {
             dimension = "version"
             applicationId = "esim.cc.com"
-            manifestPlaceholders["appName"] = "NekokoLPA 2 Community"
+            manifestPlaceholders["appName"] = "CCeSIM"
             signingConfig = signingConfigs.getByName("community")
         }
 
         create("privileged") {
             dimension = "version"
             applicationId = "esim.cc.com.rooted"
-            manifestPlaceholders["appName"] = "NekokoLPA 2 Community Rooted"
+            manifestPlaceholders["appName"] = "CCeSIM Rooted"
             signingConfig = signingConfigs.getByName("community")
         }
 

@@ -8,7 +8,7 @@ class BuyPage extends StatelessWidget {
   const BuyPage({
     super.key,
     this.url = 'https://9es.im/',
-    this.title = '9eSIM Store',
+    this.title = 'CCeSIM Store',
   });
 
   @override
