@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import kotlin.concurrent.thread
 import org.junit.Assert.assertFalse

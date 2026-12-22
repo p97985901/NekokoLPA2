@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine

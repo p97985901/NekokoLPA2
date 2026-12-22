@@ -322,19 +322,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get build => '빌드';
 
   @override
-  String get checkUpdates => '업데이트 확인';
-
-  @override
-  String get checkUpdatesSubtitle => '시작 시 최신 버전 확인';
-
-  @override
   String get licenses => '오픈소스 라이선스';
 
   @override
   String get licensesSubtitle => '사용된 오픈소스 라이브러리의 라이선스 정보';
-
-  @override
-  String get noUpdatesFound => '업데이트가 없습니다';
 
   @override
   String get profilesTitle => '프로파일';
@@ -1889,17 +1880,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get remove => '제거';
-
-  @override
-  String get updateAvailable => '업데이트 가능';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return '$appName의 새 버전(v$version b$build)을 사용할 수 있습니다. 지금 업데이트하시겠습니까?';
-  }
-
-  @override
-  String get updateAction => '업데이트';
 
   @override
   String get later => '나중에';

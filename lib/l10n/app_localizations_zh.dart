@@ -319,19 +319,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get build => '构建';
 
   @override
-  String get checkUpdates => '检查更新';
-
-  @override
-  String get checkUpdatesSubtitle => '启动时自动检查新版本';
-
-  @override
   String get licenses => '开源许可';
 
   @override
   String get licensesSubtitle => '所使用的开源库的许可信息';
-
-  @override
-  String get noUpdatesFound => '未发现更新';
 
   @override
   String get profilesTitle => '配置列表';
@@ -1858,17 +1849,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get remove => '移除';
-
-  @override
-  String get updateAvailable => '发现更新';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return '$appName 的新版本已发布 (v$version b$build)。现在更新吗？';
-  }
-
-  @override
-  String get updateAction => '更新';
 
   @override
   String get later => '稍后';
@@ -3801,19 +3781,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get build => '組建';
 
   @override
-  String get checkUpdates => '檢查更新';
-
-  @override
-  String get checkUpdatesSubtitle => '啟動時自動檢查新版本';
-
-  @override
   String get licenses => '開源許可';
 
   @override
   String get licensesSubtitle => '所使用的開源函式庫的許可資訊';
-
-  @override
-  String get noUpdatesFound => '找不到更新';
 
   @override
   String get profilesTitle => '設定檔列表';
@@ -5340,17 +5311,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get remove => '移除';
-
-  @override
-  String get updateAvailable => '發現更新';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return '$appName 的新版本已釋出 (v$version b$build)。現在更新嗎？';
-  }
-
-  @override
-  String get updateAction => '更新';
 
   @override
   String get later => '稍後';

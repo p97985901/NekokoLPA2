@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2;
+package esim.cc.com;
 
 /**
  * What the app asks a process of its own, started by the Shizuku server as the

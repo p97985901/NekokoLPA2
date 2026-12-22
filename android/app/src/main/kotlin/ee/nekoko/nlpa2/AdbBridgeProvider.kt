@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import android.content.ContentProvider
 import android.content.ContentValues

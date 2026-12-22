@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import android.content.Context
 import android.net.Uri
@@ -15,7 +15,7 @@ import kotlin.system.exitProcess
  * command that loads its own code and runs this `main` in such a process:
  *
  *     CLASSPATH=$(pm path <pkg> | sed -n 's/^package://p' | head -n1) \
- *         app_process / ee.nekoko.nlpa2.AdbBridgeStarter <pkg>
+ *         app_process / esim.cc.com.AdbBridgeStarter <pkg>
  *
  * The command carries no secret and downloads nothing; it resolves the
  * installed APK by package each time. The one argument is the running package,

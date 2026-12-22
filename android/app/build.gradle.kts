@@ -9,7 +9,7 @@ plugins {
 // NLPA_* signing overrides belong to private brand builds, not this recipe.
 
 android {
-    namespace = "ee.nekoko.nlpa2"
+    namespace = "esim.cc.com"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -58,14 +58,14 @@ android {
     productFlavors {
         create("community") {
             dimension = "version"
-            applicationId = "ee.nekoko.nlpa2.open"
+            applicationId = "esim.cc.com"
             manifestPlaceholders["appName"] = "NekokoLPA 2 Community"
             signingConfig = signingConfigs.getByName("community")
         }
 
         create("privileged") {
             dimension = "version"
-            applicationId = "ee.nekoko.nlpa2"
+            applicationId = "esim.cc.com.rooted"
             manifestPlaceholders["appName"] = "NekokoLPA 2 Community Rooted"
             signingConfig = signingConfigs.getByName("community")
         }
@@ -80,7 +80,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ee.nekoko.nlpa2.open"
+        applicationId = "esim.cc.com"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

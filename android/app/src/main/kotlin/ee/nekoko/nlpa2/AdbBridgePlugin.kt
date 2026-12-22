@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import android.content.Context
 import android.os.Handler
@@ -124,7 +124,7 @@ class AdbBridgePlugin :
     private fun connectCommand(): String {
         val pkg = context.packageName
         return "adb shell \"CLASSPATH=\\\$(pm path $pkg | sed -n 's/^package://p' | " +
-            "head -n1) app_process / ee.nekoko.nlpa2.AdbBridgeStarter $pkg\""
+            "head -n1) app_process / esim.cc.com.AdbBridgeStarter $pkg\""
     }
 
     /** Run `call` against the helper off the UI thread, JSON answer to a map. */

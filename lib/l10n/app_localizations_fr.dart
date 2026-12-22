@@ -350,21 +350,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get build => 'Build';
 
   @override
-  String get checkUpdates => 'Vérifier les mises à jour';
-
-  @override
-  String get checkUpdatesSubtitle =>
-      'Vérifier automatiquement les nouvelles versions au démarrage';
-
-  @override
   String get licenses => 'Licences open source';
 
   @override
   String get licensesSubtitle =>
       'Informations de licence des bibliothèques open source utilisées';
-
-  @override
-  String get noUpdatesFound => 'Aucune mise à jour trouvée';
 
   @override
   String get profilesTitle => 'Profils';
@@ -1980,17 +1970,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get remove => 'Supprimer';
-
-  @override
-  String get updateAvailable => 'Mise à jour disponible';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return 'Une nouvelle version de $appName est disponible (v$version b$build). Voulez-vous la mettre à jour maintenant ?';
-  }
-
-  @override
-  String get updateAction => 'Mettre à jour';
 
   @override
   String get later => 'Plus tard';

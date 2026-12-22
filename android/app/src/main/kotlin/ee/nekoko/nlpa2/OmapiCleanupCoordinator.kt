@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicReference
@@ -19,6 +19,12 @@ internal data class OmapiPoisonInfo(
         val reason: String,
         val operationMayHaveSucceeded: Boolean,
         val persistenceConfirmed: Boolean = true,
+        // True only for a same-boot ARMED residue: the previous process armed the
+        // guard and never reached a clean checkpoint. That is not evidence the SIM
+        // or its channels are corrupted, so the residue can be durably cleared and
+        // the OMAPI session rebuilt. A real poison (a failed channel close, an
+        // unconfirmed operation) keeps this false and still requires a reboot.
+        val recoverableResidue: Boolean = false,
 )
 
 internal sealed class OmapiCleanupResult {
@@ -163,6 +169,12 @@ internal class OmapiCleanupCoordinator<C>(
             var waitTarget: Pair<Any, OmapiBootIdentity>? = null
             val result =
                     cleanupLock.withLock {
+                        // A same-boot ARMED residue is not proof of corruption. At service
+                        // initialization, durably clear it and let the caller rebuild the OMAPI
+                        // session. A real poison is never cleared here and still rejects.
+                        if (entry == OmapiHardwareEntry.INITIALIZE_SERVICE) {
+                            tryRecoverResidueLocked()?.let { return@withLock it }
+                        }
                         rejectionForHardwareEntry(entry)?.let { return@withLock it }
 
                         if (entry == OmapiHardwareEntry.INITIALIZE_SERVICE) {
@@ -556,10 +568,48 @@ internal class OmapiCleanupCoordinator<C>(
                                         "OMAPI safety guard survived an unclean process exit on this boot",
                                 operationMayHaveSucceeded = true,
                                 persistenceConfirmed = true,
+                                // The marker only says the previous process armed the guard and
+                                // never reached a clean checkpoint. A fresh process builds a new
+                                // SEService, so there is no stale session to reuse: clear the
+                                // residue and rebuild instead of demanding a reboot.
+                                recoverableResidue = true,
                         )
                 PersistedOmapiSafetyKind.POISONED ->
                         requireNotNull(persisted.info).copy(persistenceConfirmed = true)
             }
+
+    /**
+     * Clears a same-boot ARMED residue so a fresh SEService can be built.
+     *
+     * The ARMED marker only records that a previous process armed the guard and never reached a
+     * clean checkpoint; it is not proof that the SIM or its channels are corrupted. When the
+     * marker is the only thing standing between us and a healthy session, clear it and let the
+     * caller rebuild the OMAPI session and re-read the profile state. A real poison
+     * ([OmapiPoisonInfo.recoverableResidue] is false) is never cleared and still requires a
+     * reboot. Returns the poison that still blocks hardware, or null once the residue is cleared.
+     */
+    private fun tryRecoverResidueLocked(): OmapiPoisonInfo? {
+        val current = poison.get() ?: return null
+        if (!current.recoverableResidue) return current
+
+        val cleared =
+                try {
+                    safetyStore.clear()
+                } catch (_: Exception) {
+                    false
+                }
+        if (!cleared) {
+            // Could not durably clear the residue; stay fail-closed and require a reboot.
+            return current
+        }
+
+        poison.set(null)
+        armed = false
+        armedBootIdentity = null
+        pendingProcessHandoffIdentity = null
+        releaseProcessOwnershipLocked()
+        return null
+    }
 
     private fun currentBootIdentityOrNull(): OmapiBootIdentity? =
             try {

@@ -731,18 +731,6 @@ abstract class AppLocalizations {
   /// **'Build'**
   String get build;
 
-  /// No description provided for @checkUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Check for Updates'**
-  String get checkUpdates;
-
-  /// No description provided for @checkUpdatesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Automatically check for new versions on startup'**
-  String get checkUpdatesSubtitle;
-
   /// No description provided for @licenses.
   ///
   /// In en, this message translates to:
@@ -754,12 +742,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'License information for open source libraries used'**
   String get licensesSubtitle;
-
-  /// No description provided for @noUpdatesFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No updates found'**
-  String get noUpdatesFound;
 
   /// No description provided for @profilesTitle.
   ///
@@ -3658,24 +3640,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get remove;
-
-  /// No description provided for @updateAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Update Available'**
-  String get updateAvailable;
-
-  /// No description provided for @updateAvailableSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A new version of {appName} is available (v{version} b{build}). Would you like to update now?'**
-  String updateAvailableSubtitle(String appName, String version, String build);
-
-  /// No description provided for @updateAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Update'**
-  String get updateAction;
 
   /// No description provided for @later.
   ///

@@ -102,11 +102,8 @@
   "about": "About",
   "version": "Version",
   "build": "Build",
-  "checkUpdates": "Check for Updates",
-  "checkUpdatesSubtitle": "Automatically check for new versions on startup",
   "licenses": "Open Source Licenses",
   "licensesSubtitle": "License information for open source libraries used",
-  "noUpdatesFound": "No updates found",
   "profilesTitle": "Profiles",
   "switchEstkSlot": "Switch eSTK Slot",
   "notificationsButton": "Notifications",
@@ -705,22 +702,6 @@
   "stopBatch": "Stop Batch",
   "stopping": "Stopping...",
   "remove": "Remove",
-  "updateAvailable": "Update Available",
-  "updateAvailableSubtitle": "A new version of {appName} is available (v{version} b{build}). Would you like to update now?",
-  "@updateAvailableSubtitle": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      },
-      "build": {
-        "type": "String"
-      }
-    }
-  },
-  "updateAction": "Update",
   "later": "Later",
   "changelog": "Changelog",
   "sortBy": "Sort by",

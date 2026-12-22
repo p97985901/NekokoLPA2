@@ -102,11 +102,8 @@
   "about": "О приложении",
   "version": "Версия",
   "build": "Сборка",
-  "checkUpdates": "Проверять обновления",
-  "checkUpdatesSubtitle": "Автоматически проверять новые версии при запуске",
   "licenses": "Лицензии открытого ПО",
   "licensesSubtitle": "Сведения о лицензиях используемых библиотек с открытым исходным кодом",
-  "noUpdatesFound": "Обновлений не найдено",
   "profilesTitle": "Профили",
   "switchEstkSlot": "Переключить слот eSTK",
   "notificationsButton": "Уведомления",
@@ -705,22 +702,6 @@
   "stopBatch": "Остановить",
   "stopping": "Остановка…",
   "remove": "Удалить",
-  "updateAvailable": "Доступно обновление",
-  "updateAvailableSubtitle": "Доступна новая версия {appName} (v{version} b{build}). Обновить сейчас?",
-  "@updateAvailableSubtitle": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      },
-      "build": {
-        "type": "String"
-      }
-    }
-  },
-  "updateAction": "Обновить",
   "later": "Позже",
   "changelog": "Список изменений",
   "sortBy": "Сортировка",

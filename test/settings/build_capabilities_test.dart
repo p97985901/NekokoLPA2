@@ -96,7 +96,7 @@ void main() {
           compileTimeFlag: false,
           environmentVariant: 'std',
           flavorVariant: 'std',
-          packageName: 'ee.nekoko.nlpa2',
+          packageName: 'esim.cc.com',
         ),
         isFalse,
       );

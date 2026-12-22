@@ -18,6 +18,8 @@ adb uninstall ee.nekoko.nlpa2.std
 adb uninstall ee.nekoko.nlpa2.multi
 adb uninstall ee.nekoko.nlpa2.sekiu
 adb uninstall ee.nekoko.nlpa2 # legacy
+adb uninstall esim.cc.com
+adb uninstall esim.cc.com.rooted
 
 # We want these specific variants
 VARIANTS=(

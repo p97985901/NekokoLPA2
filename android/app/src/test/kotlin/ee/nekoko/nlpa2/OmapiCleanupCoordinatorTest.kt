@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -6,6 +6,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -660,14 +661,59 @@ class OmapiCleanupCoordinatorTest {
     }
 
     @Test
-    fun armedProcessCrashFailsClosedOnSameBoot() {
+    fun armedProcessCrashLeavesRecoverableResidueOnSameBoot() {
         val store = FakePoisonStore()
         Fixture(safetyStore = store).coordinator.enterHardware(OmapiHardwareEntry.INITIALIZE_SERVICE)
 
         val afterCrash = Fixture(safetyStore = store, bootIdentity = BOOT_ONE)
 
+        // The surviving ARMED marker is loaded as a residue, not a hard poison: it can be
+        // cleared and the session rebuilt without a reboot.
         assertTrue(afterCrash.coordinator.poisonInfo != null)
+        assertTrue(afterCrash.coordinator.poisonInfo?.recoverableResidue == true)
         assertEquals(PersistedOmapiSafetyKind.ARMED, store.persisted?.kind)
+    }
+
+    @Test
+    fun armedResidueRecoversAtServiceInitializationOnSameBoot() {
+        val store = FakePoisonStore()
+        Fixture(safetyStore = store).coordinator.enterHardware(OmapiHardwareEntry.INITIALIZE_SERVICE)
+
+        val recreated = Fixture(safetyStore = store, bootIdentity = BOOT_ONE)
+        assertTrue(recreated.coordinator.poisonInfo?.recoverableResidue == true)
+
+        // Service initialization clears the residue, rebuilds the guard, and lets hardware run.
+        assertNull(recreated.coordinator.enterHardware(OmapiHardwareEntry.INITIALIZE_SERVICE))
+        assertNull(recreated.coordinator.poisonInfo)
+        // The residue was durably cleared exactly once, then the guard was re-armed.
+        assertEquals(1, recreated.safetyStore.clearCalls.get())
+        assertEquals(PersistedOmapiSafetyKind.ARMED, recreated.safetyStore.persisted?.kind)
+        assertNull(recreated.coordinator.enterHardware(OmapiHardwareEntry.TRANSMIT))
+    }
+
+    @Test
+    fun armedResidueRecoveryFailsClosedWhenDurableClearFails() {
+        val store = FakePoisonStore(clearSucceeds = false)
+        Fixture(safetyStore = store).coordinator.enterHardware(OmapiHardwareEntry.INITIALIZE_SERVICE)
+
+        val recreated = Fixture(safetyStore = store, bootIdentity = BOOT_ONE)
+
+        // If the residue cannot be durably cleared, hardware stays blocked until a reboot.
+        assertNotNull(recreated.coordinator.enterHardware(OmapiHardwareEntry.INITIALIZE_SERVICE))
+        assertTrue(recreated.coordinator.poisonInfo?.recoverableResidue == true)
+    }
+
+    @Test
+    fun realPoisonIsNotRecoverableAtServiceInitialization() {
+        val store = poisonedStore(BOOT_ONE)
+
+        val recreated = Fixture(safetyStore = store, bootIdentity = BOOT_ONE)
+
+        // A real poison (failed channel close / unconfirmed operation) is never cleared by
+        // recovery and still requires a reboot.
+        assertNotNull(recreated.coordinator.enterHardware(OmapiHardwareEntry.INITIALIZE_SERVICE))
+        assertTrue(recreated.coordinator.poisonInfo?.recoverableResidue == false)
+        assertEquals(0, store.clearCalls.get())
     }
 
     @Test

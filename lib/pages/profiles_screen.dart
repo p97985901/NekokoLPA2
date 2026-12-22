@@ -65,8 +65,6 @@ import '../widgets/common/adaptive_context_menu.dart';
 import '../widgets/common/loading_spinner.dart';
 import '../widgets/profiles_screen/connect_step_message.dart';
 import '../widgets/profiles_screen/profile_loading_overlay.dart';
-import '../services/update_service.dart';
-import '../utils/update_utils.dart';
 import '../widgets/profiles_screen/profile_list_section.dart';
 import '../widgets/profiles_screen/reader_helper.dart';
 import '../widgets/profiles_screen/state_messages.dart';
@@ -577,7 +575,6 @@ class _ProfilesScreenState extends State<ProfilesScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _loadReaders();
-        _checkForUpdates();
         LocalNotificationService().checkPermission();
         ProfileRedaction.warmupOperatorPlaceholders();
       }
@@ -895,15 +892,6 @@ class _ProfilesScreenState extends State<ProfilesScreen>
         },
       ),
     );
-  }
-
-  Future<void> _checkForUpdates() async {
-    if (!AppSettings().enableUpdateCheck) return;
-    // Only check if not already checking
-    final update = await UpdateService().checkForUpdates();
-    if (update != null && mounted) {
-      showUpdateDialog(context, update);
-    }
   }
 
   /// Refreshes the badge from the database alone, without touching the card.

@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 import org.junit.Assert.*
 import org.junit.Test
 class HalReadPolicyTest {

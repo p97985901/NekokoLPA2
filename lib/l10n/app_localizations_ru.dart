@@ -346,21 +346,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get build => 'Сборка';
 
   @override
-  String get checkUpdates => 'Проверять обновления';
-
-  @override
-  String get checkUpdatesSubtitle =>
-      'Автоматически проверять новые версии при запуске';
-
-  @override
   String get licenses => 'Лицензии открытого ПО';
 
   @override
   String get licensesSubtitle =>
       'Сведения о лицензиях используемых библиотек с открытым исходным кодом';
-
-  @override
-  String get noUpdatesFound => 'Обновлений не найдено';
 
   @override
   String get profilesTitle => 'Профили';
@@ -1961,17 +1951,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get remove => 'Удалить';
-
-  @override
-  String get updateAvailable => 'Доступно обновление';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return 'Доступна новая версия $appName (v$version b$build). Обновить сейчас?';
-  }
-
-  @override
-  String get updateAction => 'Обновить';
 
   @override
   String get later => 'Позже';

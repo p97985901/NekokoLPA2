@@ -102,11 +102,8 @@
   "about": "アプリについて",
   "version": "バージョン",
   "build": "ビルド",
-  "checkUpdates": "更新を確認",
-  "checkUpdatesSubtitle": "開始時に最新のバージョンを確認",
   "licenses": "オープンソースライセンス",
   "licensesSubtitle": "使用されているオープンソースライブラリのライセンス情報です",
-  "noUpdatesFound": "更新はありません",
   "profilesTitle": "プロファイル",
   "switchEstkSlot": "eSTK スロットを切り替え",
   "notificationsButton": "通知",
@@ -705,22 +702,6 @@
   "stopBatch": "停止",
   "stopping": "停止中...",
   "remove": "削除",
-  "updateAvailable": "更新が利用可能です",
-  "updateAvailableSubtitle": "{appName} の新しいバージョン (v{version} b{build}) が利用可能です。今すぐ更新しますか？",
-  "@updateAvailableSubtitle": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      },
-      "build": {
-        "type": "String"
-      }
-    }
-  },
-  "updateAction": "更新",
   "later": "後で",
   "changelog": "更新履歴",
   "sortBy": "並べ替え",

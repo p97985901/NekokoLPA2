@@ -348,20 +348,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get build => 'Compilación';
 
   @override
-  String get checkUpdates => 'Buscar actualizaciones';
-
-  @override
-  String get checkUpdatesSubtitle => 'Buscar versiones nuevas al iniciar';
-
-  @override
   String get licenses => 'Licencias de código abierto';
 
   @override
   String get licensesSubtitle =>
       'Información de licencia de las bibliotecas de código abierto utilizadas';
-
-  @override
-  String get noUpdatesFound => 'No se encontraron actualizaciones';
 
   @override
   String get profilesTitle => 'Perfiles';
@@ -1970,17 +1961,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get remove => 'Eliminar';
-
-  @override
-  String get updateAvailable => 'Actualización disponible';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return 'Hay una nueva versión de $appName disponible (v$version b$build). ¿Desea actualizar ahora?';
-  }
-
-  @override
-  String get updateAction => 'Actualizar';
 
   @override
   String get later => 'Más tarde';

@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -183,7 +183,15 @@ class OmapiPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
         context = appContext
         cleanupCoordinator = createCleanupCoordinator(appContext)
         cleanupCoordinator.poisonInfo?.let {
-            Log.e(TAG, "Persisted OMAPI poison restored; hardware access remains blocked until reboot")
+            if (it.recoverableResidue) {
+                Log.w(
+                        TAG,
+                        "Persisted OMAPI safety residue restored; it is cleared and the " +
+                                "session rebuilt at service initialization instead of requiring a reboot",
+                )
+            } else {
+                Log.e(TAG, "Persisted OMAPI poison restored; hardware access remains blocked until reboot")
+            }
         }
 
         methodChannel = MethodChannel(binding.binaryMessenger, CHANNEL_NAME)

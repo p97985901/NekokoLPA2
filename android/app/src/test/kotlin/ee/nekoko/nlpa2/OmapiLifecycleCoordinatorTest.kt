@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors

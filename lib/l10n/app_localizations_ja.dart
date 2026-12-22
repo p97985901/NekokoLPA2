@@ -322,19 +322,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get build => 'ビルド';
 
   @override
-  String get checkUpdates => '更新を確認';
-
-  @override
-  String get checkUpdatesSubtitle => '開始時に最新のバージョンを確認';
-
-  @override
   String get licenses => 'オープンソースライセンス';
 
   @override
   String get licensesSubtitle => '使用されているオープンソースライブラリのライセンス情報です';
-
-  @override
-  String get noUpdatesFound => '更新はありません';
 
   @override
   String get profilesTitle => 'プロファイル';
@@ -1890,17 +1881,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get remove => '削除';
-
-  @override
-  String get updateAvailable => '更新が利用可能です';
-
-  @override
-  String updateAvailableSubtitle(String appName, String version, String build) {
-    return '$appName の新しいバージョン (v$version b$build) が利用可能です。今すぐ更新しますか？';
-  }
-
-  @override
-  String get updateAction => '更新';
 
   @override
   String get later => '後で';

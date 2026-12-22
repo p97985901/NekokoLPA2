@@ -1,4 +1,4 @@
-package ee.nekoko.nlpa2
+package esim.cc.com
 
 import java.io.IOException
 import org.junit.Assert.assertEquals

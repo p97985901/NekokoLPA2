@@ -102,11 +102,8 @@
   "about": "關於",
   "version": "版本",
   "build": "組建",
-  "checkUpdates": "檢查更新",
-  "checkUpdatesSubtitle": "啟動時自動檢查新版本",
   "licenses": "開源許可",
   "licensesSubtitle": "所使用的開源函式庫的許可資訊",
-  "noUpdatesFound": "找不到更新",
   "profilesTitle": "設定檔列表",
   "switchEstkSlot": "切換 eSTK 插槽",
   "notificationsButton": "通知",
@@ -705,22 +702,6 @@
   "stopBatch": "停止批次",
   "stopping": "正在停止...",
   "remove": "移除",
-  "updateAvailable": "發現更新",
-  "updateAvailableSubtitle": "{appName} 的新版本已釋出 (v{version} b{build})。現在更新嗎？",
-  "@updateAvailableSubtitle": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      },
-      "build": {
-        "type": "String"
-      }
-    }
-  },
-  "updateAction": "更新",
   "later": "稍後",
   "changelog": "更新日誌",
   "sortBy": "排序方式",

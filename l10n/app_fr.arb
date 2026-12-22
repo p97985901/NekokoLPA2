@@ -102,11 +102,8 @@
   "about": "À propos",
   "version": "Version",
   "build": "Build",
-  "checkUpdates": "Vérifier les mises à jour",
-  "checkUpdatesSubtitle": "Vérifier automatiquement les nouvelles versions au démarrage",
   "licenses": "Licences open source",
   "licensesSubtitle": "Informations de licence des bibliothèques open source utilisées",
-  "noUpdatesFound": "Aucune mise à jour trouvée",
   "profilesTitle": "Profils",
   "switchEstkSlot": "Changer slot eSTK",
   "notificationsButton": "Notifications",
@@ -705,22 +702,6 @@
   "stopBatch": "Arrêter le lot",
   "stopping": "Arrêt...",
   "remove": "Supprimer",
-  "updateAvailable": "Mise à jour disponible",
-  "updateAvailableSubtitle": "Une nouvelle version de {appName} est disponible (v{version} b{build}). Voulez-vous la mettre à jour maintenant ?",
-  "@updateAvailableSubtitle": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      },
-      "version": {
-        "type": "String"
-      },
-      "build": {
-        "type": "String"
-      }
-    }
-  },
-  "updateAction": "Mettre à jour",
   "later": "Plus tard",
   "changelog": "Journal des modifications",
   "sortBy": "Trier par",

@@ -279,9 +279,6 @@ class AppSettings extends ChangeNotifier {
   /// source pair from already-edited flags.
   bool _migrationSnapshotStored = false;
 
-  bool _enableUpdateCheck = true;
-  bool get enableUpdateCheck => _enableUpdateCheck;
-
   RspProxyMode _rspProxyMode = RspProxyMode.direct;
   String _rspForwardProxyProtocol = 'http';
   String _rspForwardProxyHost = '';
@@ -931,7 +928,6 @@ class AppSettings extends ChangeNotifier {
     _enableTmapiConnector =
         _prefs?.getBool('enableTmapiConnector') ?? !otbridgeHasTmapi;
     _enableRemoteConnector = _prefs?.getBool('enableRemoteConnector') ?? false;
-    _enableUpdateCheck = _prefs?.getBool('enableUpdateCheck') ?? true;
     _rspProxyMode = RspProxyConfig.modeFromString(
       _prefs?.getString('rspProxyMode'),
     );
@@ -1225,12 +1221,6 @@ class AppSettings extends ChangeNotifier {
   Future<void> setNotifProcessAfterInstall(bool value) async {
     _notifProcessAfterInstall = value;
     await _prefs?.setBool('notifProcessAfterInstall', value);
-    notifyListeners();
-  }
-
-  Future<void> setEnableUpdateCheck(bool value) async {
-    _enableUpdateCheck = value;
-    await _prefs?.setBool('enableUpdateCheck', value);
     notifyListeners();
   }
 

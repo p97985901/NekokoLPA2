@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 env:
-  ANDROID_ARTIFACT_PREFIX: ee.nekoko.nlpa2.community
+  ANDROID_ARTIFACT_PREFIX: esim.cc.com
   DESKTOP_PACKAGE_ID: ee.nekoko.nlpa2
   # Pinned so a stable-channel release cannot change the toolchain under us:
   # 3.47.2 turned Flutter's Gradle/AGP/Kotlin minimums from warnings into
