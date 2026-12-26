@@ -152,7 +152,7 @@ class AppSettings extends ChangeNotifier {
     final v = variant;
     if (v == 'esim9') return '9eSIM';
     if (v == 'community') return 'CCeSIM';
-    if (v == 'community-rooted') return 'CCeSIM Rooted';
+    if (v == 'community-rooted') return 'CCeSIM';
     return AppConfig.appName;
   }
 

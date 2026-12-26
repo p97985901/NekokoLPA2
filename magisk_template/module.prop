@@ -1,6 +1,6 @@
 id=nekokolpa2_pvg
-name=CCeSIM Rooted
+name=CCeSIM
 version=v1.0
 versionCode=1
 author=ieb
-description=Systemless install of CCeSIM Rooted as a privileged app.
+description=Systemless install of CCeSIM as a privileged app.

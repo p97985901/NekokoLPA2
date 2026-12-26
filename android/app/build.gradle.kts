@@ -66,7 +66,7 @@ android {
         create("privileged") {
             dimension = "version"
             applicationId = "ccesim.cc.com.rooted"
-            manifestPlaceholders["appName"] = "CCeSIM Rooted"
+            manifestPlaceholders["appName"] = "CCeSIM"
             signingConfig = signingConfigs.getByName("community")
         }
 

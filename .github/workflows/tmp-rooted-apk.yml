@@ -1,0 +1,106 @@
+name: TEMP rooted-only APK
+
+# Temporary, branch-only helper: build ONLY the Android privileged/rooted flavor
+# from this branch and report what actually ended up inside the APK. build.yml
+# cannot select a single flavor (its android matrix always adds community, and its
+# tools-only input requires an already-published GitHub release), so this file
+# reproduces just the android/privileged job: same pinned reproducible-build image,
+# same script, same artifact prefix, same packaging script, same signing key.
+# Nothing else is built: no community, no OTBridge, no web, no desktop, no release.
+
+on:
+  push:
+    branches: [arena/4354d7d5-nekokolpa2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ANDROID_ARTIFACT_PREFIX: ccesim.cc.com.community
+
+jobs:
+  android-privileged:
+    name: Rooted APK only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;36.0.0 platform-tools'
+          log-accepted-android-sdk-licenses: false
+
+      - name: Version from pubspec
+        id: version
+        run: |
+          set -euo pipefail
+          version="$(awk '/^version:/ { print $2; exit }' pubspec.yaml)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_clean=${version//+/-}" >> "$GITHUB_OUTPUT"
+          echo "::notice::pubspec version = $version"
+
+      - name: Build the privileged flavor reproducibly
+        run: |
+          set -euo pipefail
+          python3 scripts/reproduce_community.py --variant privileged --verify --output build/reproduced
+          mkdir -p build/app/outputs/flutter-apk
+          cp build/reproduced/community.apk build/app/outputs/flutter-apk/app-privileged-release.apk
+
+      - name: Package rooted APK + Magisk module
+        env:
+          VERSION_CLEAN: ${{ steps.version.outputs.version_clean }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          APK=build/app/outputs/flutter-apk/app-privileged-release.apk
+          cp "$APK" "dist/${ANDROID_ARTIFACT_PREFIX}-${VERSION_CLEAN}-rooted-arm64-v8a.apk"
+          python3 scripts/package_rooted_android.py --apk "$APK" \
+            --output "dist/${ANDROID_ARTIFACT_PREFIX}-${VERSION_CLEAN}-magisk.zip" --version "$VERSION"
+          ls -l dist
+
+      - name: Verify what the APK declares
+        run: |
+          set -euo pipefail
+          ROOTED="dist/${ANDROID_ARTIFACT_PREFIX}-${{ steps.version.outputs.version_clean }}-rooted-arm64-v8a.apk"
+          bt="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -type d | sort | tail -n 1)"
+          "$bt/aapt2" dump badging "$ROOTED" > /tmp/badging.txt
+          grep -E "package: name=|application-label:|application-label-'en'|sdkVersion|launchable-activity" /tmp/badging.txt |
+            head -n 6 | sed 's/^/::notice::apk /'
+          "$bt/apksigner" verify --print-certs "$ROOTED" |
+            grep -i "certificate SHA-256 digest" | sed 's/^/::notice::signer /'
+          # The compiled Dart snapshot carries the in-app title strings.
+          mkdir -p /tmp/apk && cd /tmp/apk && unzip -o -q "$GITHUB_WORKSPACE/$ROOTED" "lib/arm64-v8a/libapp.so"
+          echo "::notice::libapp.so CCeSIM occurrences = $(strings lib/arm64-v8a/libapp.so | grep -c 'CCeSIM')"
+          echo "::notice::libapp.so 'CCeSIM Rooted' occurrences = $(strings lib/arm64-v8a/libapp.so | grep -c 'CCeSIM Rooted')"
+          echo "::notice::libapp.so ccesim.cc.com occurrences = $(strings lib/arm64-v8a/libapp.so | grep -c 'ccesim.cc.com')"
+
+      - name: Verify the Magisk module payload
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, hashlib, os, zipfile
+          for built in sorted(glob.glob('dist/*')):
+              print(f"::notice::artifact {os.path.basename(built)} = {os.path.getsize(built)} bytes "
+                    f"sha256={hashlib.sha256(open(built, 'rb').read()).hexdigest()}")
+          for mod in sorted(glob.glob('dist/*.zip')):
+              with zipfile.ZipFile(mod) as archive:
+                  names = archive.namelist()
+                  for info in archive.infolist():
+                      print(f"::notice::magisk entry {info.filename} = {info.file_size} bytes")
+                  print(f"::notice::magisk module.prop :: "
+                        + " | ".join(archive.read('module.prop').decode().splitlines()))
+                  perm = archive.read('system/etc/permissions/privapp-permissions-ccesim.cc.com.xml').decode()
+                  print("::notice::privapp allowlist :: " + " ".join(perm.split()))
+                  customize = archive.read('customize.sh').decode()
+                  print("::notice::customize.sh :: " + " ".join(customize.split()))
+              want = 'system/priv-app/ccesim.cc.com.rooted/NekokoLPA.apk'
+              ok = want in names and 'system/etc/permissions/privapp-permissions-ccesim.cc.com.xml' in names
+              print(f"{'::notice' if ok else '::error'}::magisk installs {want}: {ok}")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-privileged
+          path: dist/*
+          if-no-files-found: error
