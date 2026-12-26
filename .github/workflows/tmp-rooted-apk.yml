@@ -22,6 +22,8 @@ env:
 jobs:
   android-privileged:
     name: Rooted APK only
+    # Only on explicit dispatch, so a push can run the checks without rebuilding.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -104,3 +106,46 @@ jobs:
           name: android-privileged
           path: dist/*
           if-no-files-found: error
+
+  dart-checks:
+    name: Dart analyze + tests
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.2
+          cache: true
+      - run: flutter pub get
+      - name: dart analyze
+        run: dart analyze | tail -n 3 | sed 's/^/::notice::analyze /'
+      - name: flutter test
+        run: |
+          set -o pipefail
+          flutter test --reporter json > /tmp/dart-tests.json
+          python3 - <<'PY'
+          import json
+          passed = failed = skipped = errors = 0
+          for line in open('/tmp/dart-tests.json'):
+              try:
+                  event = json.loads(line)
+              except ValueError:
+                  continue
+              if event.get('type') == 'testDone':
+                  if event.get('hidden'):
+                      continue
+                  result = event.get('result')
+                  passed += result == 'success'
+                  failed += result == 'failure'
+                  skipped += result == 'skipped'
+              elif event.get('type') == 'error':
+                  errors += 1
+          bad = failed or errors
+          print(f"::{ 'error' if bad else 'notice'}::Dart tests: passed={passed} failed={failed} skipped={skipped} errors={errors}")
+          PY
