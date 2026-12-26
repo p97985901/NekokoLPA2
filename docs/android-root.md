@@ -4,7 +4,7 @@ Both approaches need a rooted Android device and compatible firmware/card access
 
 | | Normal app with OTBridge | Full rooted app |
 | --- | --- | --- |
-| What is privileged? | The small `ee.nekoko.nbridge` helper | The complete `ee.nekoko.nlpa2` app |
+| What is privileged? | The small `ee.nekoko.nbridge` helper | The complete `ccesim.cc.com.rooted` app |
 | Where does the UI run? | The normal installed NekokoLPA app | The systemless privileged app |
 | Internal SIM access | Helper exposes OMAPI/TMAPI through `content://ee.nekoko.nbridge.provider` | App can use its built-in Telephony reader directly |
 | Installation | Install the OTBridge Magisk/KernelSU module, reboot, then use the normal app | Install the full-app Magisk module and reboot |
@@ -26,7 +26,7 @@ New public helper builds use the already-public community signing certificate. A
 
 The `privileged` flavor sets `PRIVILEGED_BUILD=true`, requests the privileged telephony/eSIM permissions, and enables the built-in Telephony path. Enable its connector in reader settings. Device firmware can still restrict what that path permits.
 
-Public artifacts are named `ee.nekoko.nlpa2.community-<version>-rooted-arm64-v8a.apk` and `ee.nekoko.nlpa2.community-<version>-magisk.zip`. The APK's actual package is `ee.nekoko.nlpa2`, matching the module's permission allowlist. Install the module for privileged operation; installing the APK normally does not make it a system app. Public builds use the community certificate. Kasutera separately retains its vendor-signed privileged APK/module; switching signers can require uninstalling the other build.
+Public artifacts are named `ccesim.cc.com.community-<version>-rooted-arm64-v8a.apk` and `ccesim.cc.com.community-<version>-magisk.zip`. The APK's actual package is `ccesim.cc.com.rooted`, matching the module's permission allowlist; the community APK is `ccesim.cc.com`. Both can coexist with an installed `ee.nekoko.nlpa2*` build. Install the module for privileged operation; installing the APK normally does not make it a system app. Public builds use the community certificate. Kasutera separately retains its vendor-signed privileged APK/module; switching signers can require uninstalling the other build.
 
 Build from the public repository with its pinned Flutter/Rust/Android toolchains:
 

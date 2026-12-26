@@ -32,6 +32,27 @@ bool isOmapiSessionCorruptedError(Object error) {
   return false;
 }
 
+/// Whether a session-corrupted error reports that the profile operation may
+/// already have taken effect on the card.
+///
+/// When this is true the transport is unusable and the operation's outcome is
+/// unknown, so callers must re-read the profile state and must not replay the
+/// operation (a repeat install/switch/delete could take effect twice).
+bool omapiOperationMayHaveSucceeded(Object error) {
+  switch (error) {
+    case PlatformException(:final code, :final details):
+      if (code != omapiSessionCorruptedCode ||
+          isOmapiProcessHandoffPendingError(error)) {
+        return false;
+      }
+      return details is Map && details['operationMayHaveSucceeded'] == true;
+    case AppException(:final Object originalError):
+      return omapiOperationMayHaveSucceeded(originalError);
+    default:
+      return false;
+  }
+}
+
 bool isOmapiProfileSwitchResponseLost(Object error) => switch (error) {
   PlatformException(:final code) => code == omapiProfileSwitchResponseLostCode,
   AppException(:final Object originalError) => isOmapiProfileSwitchResponseLost(

@@ -15,6 +15,12 @@ This blocks reader discovery before any ATR or card application is read. It is d
 
 The fix adds a serialized safe-idle checkpoint. It verifies that no logical channels remain open and no profile switch is in progress, retains verified-empty sessions for reuse without invoking Samsung's unsafe bulk-close methods, and then clears the guard. A live channel, an active profile switch, a real failed close or a failed persistence write cannot take that path. Actual poisoned state remains reboot-required, including across process restarts.
 
+### Same-boot residue is recoverable without a reboot
+
+A surviving `ARMED` marker on the same boot is a *residue*, not a poison: it only says the previous process armed the guard and never reached a clean checkpoint, which is exactly what an ordinary background kill looks like. When a fresh process starts it builds a new `SEService`, so there is no stale session left to distrust. At service initialization the coordinator therefore durably clears a residue, drops the in-memory guard and lets the session be rebuilt; if the durable clear itself fails, it stays fail-closed and hardware access remains blocked. A residue is flagged as `recoverableResidue`, logged as a warning, and never presented to the user as reboot-required.
+
+A real poison — a failed logical-channel close, an unconfirmed profile operation, or a poison persisted after a channel was already known bad — keeps `recoverableResidue` false. Recovery does not clear it, the reboot-required message is shown unchanged, and only a reboot resets it.
+
 Discovery also waits for the asynchronous service callback, refreshes when the service becomes available and honors manual forced refresh. If OMAPI remains blocked and no other reader is available, the app shows the recovery error rather than asking the user to connect Bluetooth.
 
 These changes are newer than the original 2.4.0+600 release APKs. For a device already carrying the ambiguous old guard, install a build with the fix and **reboot once**; the old state is not silently deleted. Clearing app data is unnecessary and loses local settings/notes. Device confirmation is still needed after the automated regression tests.

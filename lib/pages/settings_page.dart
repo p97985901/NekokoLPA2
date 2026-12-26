@@ -29,8 +29,6 @@ import 'settings/tags_and_reminders_page.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/platform_adapter.dart';
 import '../utils/imei_codec.dart';
-import '../services/update_service.dart';
-import '../utils/update_utils.dart';
 import '../theme/adaptive_layout.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -386,7 +384,6 @@ class SettingsPage extends StatelessWidget {
                   title: l10n.about,
                   children: [
                     _buildVersionTile(context, width),
-                    _buildUpdateCheckSwitcher(context, width),
                   ],
                 ),
               ];
@@ -1758,47 +1755,6 @@ class SettingsPage extends StatelessWidget {
   ) async {
     // The page rebuilds from the settings the plugin changes.
     await toggle.onChanged(context, enabled);
-  }
-
-  Widget _buildUpdateCheckSwitcher(BuildContext context, double screenWidth) {
-    final l10n = AppLocalizations.of(context)!;
-    return _buildResponsiveTile(
-      context,
-      screenWidth: screenWidth,
-      icon: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.blue.withValues(alpha: 0.1),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.update, size: 20, color: Colors.blue),
-      ),
-      title: l10n.checkUpdates,
-      subtitle: l10n.checkUpdatesSubtitle,
-      child: _buildCustomSwitch(
-        context,
-        AppSettings().enableUpdateCheck,
-        (val) => AppSettings().setEnableUpdateCheck(val),
-      ),
-      onTap: () async {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(l10n.checkUpdates),
-            duration: const Duration(seconds: 1),
-          ),
-        );
-        final update = await UpdateService().checkForUpdates();
-        if (context.mounted) {
-          if (update != null) {
-            showUpdateDialog(context, update);
-          } else {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(l10n.noUpdatesFound)));
-          }
-        }
-      },
-    );
   }
 
   Widget _buildImeiSelector(BuildContext context, double screenWidth) {

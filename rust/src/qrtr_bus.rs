@@ -9,6 +9,9 @@
 //! module, which is where the socket really is.
 //!
 //! The entry points are the ones `QrtrUserService` declares: a descriptor, the
+//! Their names are the JNI mangling of that class, so they follow the Kotlin
+//! package: `ccesim.cc.com.QrtrUserService` needs `Java_ccesim_cc_com_...`. A
+//! mismatch is invisible at build time and only throws `UnsatisfiedLinkError`.
 //! address it is bound to, one datagram in or out, and closing it again.
 
 use core::mem::size_of;
@@ -206,7 +209,7 @@ fn fail(env: &mut JNIEnv, error: impl core::fmt::Display) {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeOpenBus(
+pub extern "system" fn Java_ccesim_cc_com_QrtrUserService_nativeOpenBus(
     mut env: JNIEnv,
     _this: JObject,
 ) -> jint {
@@ -220,7 +223,7 @@ pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeOpenBus(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeBusNode(
+pub extern "system" fn Java_ccesim_cc_com_QrtrUserService_nativeBusNode(
     mut env: JNIEnv,
     _this: JObject,
     fd: jint,
@@ -235,7 +238,7 @@ pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeBusNode(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeSend(
+pub extern "system" fn Java_ccesim_cc_com_QrtrUserService_nativeSend(
     mut env: JNIEnv,
     _this: JObject,
     fd: jint,
@@ -261,7 +264,7 @@ pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeSend(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeReceive(
+pub extern "system" fn Java_ccesim_cc_com_QrtrUserService_nativeReceive(
     mut env: JNIEnv,
     _this: JObject,
     fd: jint,
@@ -298,7 +301,7 @@ pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeReceive(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_ee_nekoko_nlpa2_QrtrUserService_nativeCloseBus(
+pub extern "system" fn Java_ccesim_cc_com_QrtrUserService_nativeCloseBus(
     _env: JNIEnv,
     _this: JObject,
     fd: jint,

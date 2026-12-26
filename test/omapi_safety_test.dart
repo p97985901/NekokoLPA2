@@ -113,6 +113,43 @@ void main() {
     );
   });
 
+  test('operationMayHaveSucceeded is read from the corruption error', () {
+    final mayHaveSucceeded = PlatformException(
+      code: omapiSessionCorruptedCode,
+      details: const {
+        'rebootRequired': true,
+        'operationMayHaveSucceeded': true,
+        'persistenceConfirmed': true,
+      },
+    );
+    final notSucceeded = PlatformException(
+      code: omapiSessionCorruptedCode,
+      details: const {
+        'rebootRequired': true,
+        'operationMayHaveSucceeded': false,
+      },
+    );
+    final wrapped = AppException(
+      AppErrorCode.ERROR_OMAPI_SESSION_CORRUPTED,
+      originalError: mayHaveSucceeded,
+    );
+
+    expect(omapiOperationMayHaveSucceeded(mayHaveSucceeded), isTrue);
+    expect(omapiOperationMayHaveSucceeded(wrapped), isTrue);
+    expect(omapiOperationMayHaveSucceeded(notSucceeded), isFalse);
+    // A non-corruption error, or a handoff pending rejection, never claims success.
+    expect(omapiOperationMayHaveSucceeded(FormatException('x')), isFalse);
+    expect(
+      omapiOperationMayHaveSucceeded(
+        PlatformException(
+          code: omapiSessionCorruptedCode,
+          details: const {'reason': omapiProcessHandoffPendingReason},
+        ),
+      ),
+      isFalse,
+    );
+  });
+
   test('wrapped native corruption remains recognizable', () {
     final wrapped = AppException(
       AppErrorCode.ERROR_OMAPI_CHANNEL_OPEN_FAILED,

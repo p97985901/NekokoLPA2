@@ -151,8 +151,8 @@ class AppSettings extends ChangeNotifier {
   String get appName {
     final v = variant;
     if (v == 'esim9') return '9eSIM';
-    if (v == 'community') return 'NLPA Pro Community';
-    if (v == 'community-rooted') return 'NLPA Pro Community Rooted';
+    if (v == 'community') return 'CCeSIM';
+    if (v == 'community-rooted') return 'CCeSIM Rooted';
     return AppConfig.appName;
   }
 
@@ -278,9 +278,6 @@ class AppSettings extends ChangeNotifier {
   /// edit recorded on that lie would let a later retry rebuild the
   /// source pair from already-edited flags.
   bool _migrationSnapshotStored = false;
-
-  bool _enableUpdateCheck = true;
-  bool get enableUpdateCheck => _enableUpdateCheck;
 
   RspProxyMode _rspProxyMode = RspProxyMode.direct;
   String _rspForwardProxyProtocol = 'http';
@@ -941,7 +938,6 @@ class AppSettings extends ChangeNotifier {
     _enableTmapiConnector =
         _prefs?.getBool('enableTmapiConnector') ?? !otbridgeHasTmapi;
     _enableRemoteConnector = _prefs?.getBool('enableRemoteConnector') ?? false;
-    _enableUpdateCheck = _prefs?.getBool('enableUpdateCheck') ?? true;
     _rspProxyMode = RspProxyConfig.modeFromString(
       _prefs?.getString('rspProxyMode'),
     );
@@ -1235,12 +1231,6 @@ class AppSettings extends ChangeNotifier {
   Future<void> setNotifProcessAfterInstall(bool value) async {
     _notifProcessAfterInstall = value;
     await _prefs?.setBool('notifProcessAfterInstall', value);
-    notifyListeners();
-  }
-
-  Future<void> setEnableUpdateCheck(bool value) async {
-    _enableUpdateCheck = value;
-    await _prefs?.setBool('enableUpdateCheck', value);
     notifyListeners();
   }
 

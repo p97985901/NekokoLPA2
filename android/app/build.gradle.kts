@@ -9,7 +9,7 @@ plugins {
 // NLPA_* signing overrides belong to private brand builds, not this recipe.
 
 android {
-    namespace = "ee.nekoko.nlpa2"
+    namespace = "ccesim.cc.com"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -58,15 +58,15 @@ android {
     productFlavors {
         create("community") {
             dimension = "version"
-            applicationId = "ee.nekoko.nlpa2.open"
-            manifestPlaceholders["appName"] = "NLPA Pro Community"
+            applicationId = "ccesim.cc.com"
+            manifestPlaceholders["appName"] = "CCeSIM"
             signingConfig = signingConfigs.getByName("community")
         }
 
         create("privileged") {
             dimension = "version"
-            applicationId = "ee.nekoko.nlpa2"
-            manifestPlaceholders["appName"] = "NLPA Pro Community Rooted"
+            applicationId = "ccesim.cc.com.rooted"
+            manifestPlaceholders["appName"] = "CCeSIM Rooted"
             signingConfig = signingConfigs.getByName("community")
         }
 
@@ -80,7 +80,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ee.nekoko.nlpa2.open"
+        applicationId = "ccesim.cc.com"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

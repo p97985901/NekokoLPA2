@@ -27,5 +27,5 @@ const String kSentryDsn = bool.fromEnvironment('ESIM9_BUILD')
 const bool kSentryEnabled = kSentryDsn != '';
 
 class AppConfig {
-  static const String appName = kIsLite ? 'NekokoLPA' : 'NLPA Pro';
+  static const String appName = kIsLite ? 'NekokoLPA' : 'CCeSIM';
 }

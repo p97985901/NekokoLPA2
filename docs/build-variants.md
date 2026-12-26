@@ -39,7 +39,7 @@ OS limits apply equally: the app has no Linux BLE transport. Desktop IMS provide
 
 | Build | Android package | Signing/distribution |
 | --- | --- | --- |
-| Community | `ee.nekoko.nlpa2.open` | Public community certificate; public GitHub APK is multi-ABI |
+| Community | `ccesim.cc.com` | Public community certificate; public GitHub APK is multi-ABI |
 | Standard GitHub APK | `ee.nekoko.nlpa2.std` | 9eSIM certificate; current APK targets ARM64 |
 | NLPA Pro on Google Play | `ee.nekoko.nlpa` | Store app identity and Play distribution |
 | NekokoLPA on Google Play | `ee.nekoko.lpa` | Lite edition; 9eSIM certificate |
@@ -47,7 +47,7 @@ OS limits apply equally: the app has no Linux BLE transport. Desktop IMS provide
 | Community/sekiu | `ee.nekoko.nlpa2.sekiu` | Community certificate and its flavor assets |
 | 9eSIM | `ee.nekoko.nlpa.flavor1` | 9eSIM branding/certificate and build restrictions |
 | Lineage experiment (not in normal releases) | `ee.nekoko.nlpa2.multi.lineage` | Separate API 28+ experiment using a signing-certificate history; it does not replace multi-signer APKs |
-| Full rooted app | `ee.nekoko.nlpa2` | Public rooted build uses the community certificate; vendor build uses its vendor certificate |
+| Full rooted app | `ccesim.cc.com.rooted` | Public rooted build uses the community certificate; vendor build uses its vendor certificate |
 
 Signing certificates can affect card access through OMAPI: the card and firmware must accept the certificate/permissions. Ordinary APK installation grants neither root nor system privileges. See [OTBridge and the rooted app](android-root.md).
 
@@ -61,7 +61,7 @@ Windows uses `%LOCALAPPDATA%/NekokoLPA2/databases/nekokolpa2.db`. Earlier instal
 
 Normal Community and other Android variants have separate package IDs and local app data. Rooted builds share their legacy package ID; switching signing certificates can require reinstalling. Profiles themselves reside on the eUICC, independently of the app's notes/settings/database.
 
-Community uses the existing dolphin/sekiu artwork. Its Android package remains `ee.nekoko.nlpa2.open` and its signing certificate is unchanged, so existing installations can update in place. New Android artifact filenames use `.community-`; earlier `.open-` artifacts remain valid historical downloads.
+Community uses the existing dolphin/sekiu artwork. Its Android package is `ccesim.cc.com` and its signing certificate is unchanged; the renamed package installs beside `ee.nekoko.nlpa2.open` instead of updating it. New Android artifact filenames use `ccesim.cc.com.community-`; earlier `.open-` artifacts remain valid historical downloads.
 
 ## Update delivery
 
